@@ -1,0 +1,11 @@
+{
+  "escrowId": "2",
+  "finalStatus": "Released",
+  "txs": {
+    "create": "1531b08929aacc1fb75df692db21d42cf14c7d0e9c1cbd0da9097b659a0676ae",
+    "fund": "b2cf4cfb4893acbae57a5fe9cfcdf72b3aaa715d01d933baf94918402630e07d",
+    "submit_work": "a480b2f28fe939495b35620757b64b554dd827cc561bba5d29e6835c2e10bd97",
+    "release_milestone": "f3d6c23a44e1137a091af951b61f404adeeef0f8f3a462b9632ce7e5dab27ea4",
+    "release_all": "8558e104e66e8ee76bb34783460cd393a6704e929946623184fa47d68dbbfb9f"
+  }
+}

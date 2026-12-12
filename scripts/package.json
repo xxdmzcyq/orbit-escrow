@@ -1,15 +1,14 @@
 {
-  "name": "scripts",
+  "name": "orbit-escrow-scripts",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "OrbitEscrow testnet scripts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "deploy": "node deploy.mjs",
+    "agents": "node agents-demo.mjs"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
-  }
+  },
+  "type": "module"
 }
