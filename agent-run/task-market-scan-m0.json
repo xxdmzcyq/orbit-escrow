@@ -1,0 +1,22 @@
+{
+  "task_id": "task-market-scan",
+  "milestone": 0,
+  "items": [
+    {
+      "rank": 1,
+      "topic": "XLM",
+      "note": "summary of XLM"
+    },
+    {
+      "rank": 2,
+      "topic": "USDC",
+      "note": "summary of USDC"
+    },
+    {
+      "rank": 3,
+      "topic": "EURC",
+      "note": "summary of EURC"
+    }
+  ],
+  "sources": 3
+}

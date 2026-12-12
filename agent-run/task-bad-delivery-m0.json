@@ -1,0 +1,11 @@
+{
+  "task_id": "task-bad-delivery",
+  "milestone": 0,
+  "items": [
+    {
+      "rank": 1,
+      "topic": "XLM",
+      "note": "summary of XLM"
+    }
+  ]
+}

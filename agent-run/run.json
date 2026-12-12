@@ -1,0 +1,106 @@
+{
+  "network": "testnet",
+  "contractId": "CD5UECDDT554RY5QY6JLKTZNZIQC4IIVEBHAFJ7FRGMSTRVVRAVVMZM3",
+  "ranAt": "2026-12-12T17:00:48.847Z",
+  "accounts": {
+    "agentA": "GD5RKDYO6TZRH4THQOGN3BENKT7BJSW7665G7CQWHZDAN47L7TT2JI7M",
+    "agentB": "GCTAR5CFLXKLXMRX73Y7XCH2PRLA4SL5FKCIDYFU4SETGEL2DSDF2ETU",
+    "agentC": "GC5L2RH37UWPQRLAVODJGI5NWAJBBCAZBV3M3EE5EII72GG6VM5OJDPK",
+    "arbiter": "GBKSBLHWUNSNXNJBZIAXQBFUOBJZ36GGZJPGR4HRE3M2L2YB4JRV46AI"
+  },
+  "scenario1": {
+    "escrowId": "0",
+    "milestonesXlm": [
+      40,
+      60
+    ],
+    "split": "B 80% / C 20%",
+    "finalStatus": "Released",
+    "releasedStroops": "1000000000",
+    "receivedStroops": {
+      "agentC": "200000000"
+    }
+  },
+  "scenario2": {
+    "escrowId": "1",
+    "rejection": "needs >= 3 items, got 1",
+    "finalStatus": "Refunded"
+  },
+  "steps": [
+    {
+      "actor": "Agent A",
+      "action": "posted task \"task-market-scan\": JSON summary of XLM, USDC, EURC, >= 3 items"
+    },
+    {
+      "actor": "Agent A",
+      "action": "created escrow #0: milestones 40 + 60 XLM, split B 80% / C 20%",
+      "tx": "41f9be04ba06ef72aeef9fbd3f0b2eceaf60f688404e30a24cb9dffb564e4a10"
+    },
+    {
+      "actor": "Agent A",
+      "action": "funded escrow #0 with 100 XLM",
+      "tx": "8f46b8e221ddef0a409800ed6bb4d0cb00d2131e67aa49997af71f63183c2d38"
+    },
+    {
+      "actor": "Agent B",
+      "action": "delivered milestone 0 (task-market-scan-m0.json, sha256 40a727952fc0…)",
+      "tx": "5ae205ce66d983754e8497e616a480a19a7a14f8661981d3a0123660be3c4635"
+    },
+    {
+      "actor": "Agent A",
+      "action": "checked milestone 0: ok"
+    },
+    {
+      "actor": "Agent A",
+      "action": "verified + released milestone 0 of escrow #0",
+      "tx": "b824509359cfb8dec5c21a943cbe0648d1160f526064d694ec64ff4c33453002"
+    },
+    {
+      "actor": "Agent B",
+      "action": "delivered milestone 1 (task-market-scan-m1.json, sha256 d09a0dcbd7a5…)",
+      "tx": "7e629ef1a8c7470286ea0f9ceeeadb5d1c943c07b68678a07496f123f70eaa8e"
+    },
+    {
+      "actor": "Agent A",
+      "action": "checked milestone 1: ok"
+    },
+    {
+      "actor": "Agent A",
+      "action": "verified + released milestone 1 of escrow #0",
+      "tx": "88445ca75933ea29709ab37202feae19bb02353db93b38dd2b0ee894cc57b278"
+    },
+    {
+      "actor": "chain",
+      "action": "escrow #0 status Released; B received 79.9371292 XLM (net of its own tx fees), C received 20 XLM"
+    },
+    {
+      "actor": "Agent A",
+      "action": "posted task \"task-bad-delivery\""
+    },
+    {
+      "actor": "Agent A",
+      "action": "created escrow #1: milestones 10 XLM, split B 80% / C 20%",
+      "tx": "6f46f5f11ba701afa8b61c701b5cd0c1ff6e3457350d12de035a5628345e5ca7"
+    },
+    {
+      "actor": "Agent A",
+      "action": "funded escrow #1 with 10 XLM",
+      "tx": "d2e5983740576db2bf4b7d29440b29ad9d3fb65ac337fe322c3a09c6d9ac057a"
+    },
+    {
+      "actor": "Agent B",
+      "action": "delivered milestone 0 (task-bad-delivery-m0.json, sha256 87ed1d272bf6…)",
+      "tx": "42479e24df4ca9e0552b009899cc306efcf0f107e5a36be5e68f12e6fbbb1876"
+    },
+    {
+      "actor": "Agent A",
+      "action": "checked milestone 0: REJECTED (needs >= 3 items, got 1) — raises dispute with arbiter, no release"
+    },
+    {
+      "actor": "Arbiter",
+      "action": "reviewed dispute, refunded escrow #1 to Agent A (+10 XLM)",
+      "tx": "b2b32241335239484c529ff52042fe64dd1ed8c92218e153b1b7f1f8945abf27"
+    }
+  ],
+  "explorerTx": "https://stellar.expert/explorer/testnet/tx/"
+}
